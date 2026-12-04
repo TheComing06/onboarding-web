@@ -246,8 +246,213 @@ logSeparator("Work with strings");
 
 function capitalize(str: string): string {
     const array: string[] = str.split("");
-    array[0]?.toUpperCase();
+    array[0] = array[0]?.toUpperCase() ?? "";
     const result = array.reduce((total, char) => total + char, "");
     return result;
 };
 console.log(capitalize("test"));
+
+logSeparator();
+
+function isPalindrome(str: string): boolean {
+    const array: string[] = str.split("");
+    let countSame = 0;
+    
+    for(let i = 0; i < array.length; i++) {
+        array[i] = array[i]?.toLowerCase() ?? "";
+    };
+
+    for(let i = 0; i < array.length; i++) {
+        if(array[i] !== array[array.length - (i+1)]) {
+            break;
+        }
+        else {
+            countSame += 1;
+        };
+    };
+
+    if(countSame === array.length) {
+        return true;
+    }
+    else{
+        return false;
+    };
+};
+console.log(isPalindrome("Rer"));
+
+logSeparator();
+
+function countWords(str: string): Record<string, number> {
+    let result: Record<string, number> = {countOfWords: 0};
+    let count = 0;
+    const array: string[] = str.split(" ");
+    console.log(array);
+
+    for(let i = 0; i < array.length; i++) {
+        if (/[0-9]/.test(array[i] ?? "")) {
+            continue;
+        }
+        else if(/[!@#$%^&*?,]/.test(array[i] ?? "")) {
+            if(/[а-я]/.test(array[i] ?? "")) {
+                result = {countOfWords: count += 1};
+                console.log(`Adding ${array[i]}`);
+            }
+        }
+        else {
+            result = {countOfWords: count += 1};
+            console.log(`Adding ${array[i]}`);
+        };
+    };
+
+    return result;
+};
+console.log(countWords("Привет, из НСК ?! Оди1321 0123"));
+
+logSeparator();
+
+function template(str: string, vars: Record<string, string | number>) {
+    if(!vars[str]) {
+        return;
+    }
+    return vars[str];
+};
+console.log(template("namee", { name: "myname" }));
+console.log(template("name", { name: "myname" }));
+
+logSeparator("Error Handling");
+
+function safeDivide(a: number, b:number): number {
+    try {
+        if (b === 0) {
+            throw new Error("Divizion by zero");
+        };
+        return a;
+    } catch(error) {
+        if (error instanceof Error) {
+            console.error(`${error}`);
+        }
+        return 0;
+    };
+};
+console.log(safeDivide(1, 0));
+console.log(safeDivide(1, 1));
+
+logSeparator();
+
+class ValidationError extends Error {
+    field: string;
+    constructor(field: string) {
+        super(field);
+        this.field = field;
+    };
+    
+    validate() {
+        try {
+            if (this.field === "") {
+                throw new Error("Field is null");
+            }
+            return this.field;
+        } catch(error) {
+            if (error instanceof Error) {
+                console.error(error.message);
+            };
+        };
+    };
+};
+const validationError = new ValidationError("123");
+console.log(validationError.validate());
+
+logSeparator();
+
+function safeJsonParse<T>(str: string): T | null {
+    try {
+        if (!/[:]/.test(str)) {
+            throw new Error("string has uncorrect style");
+        }
+        const result = JSON.parse(str);
+
+        return result;  
+    } catch(error) {
+        if (error instanceof Error) {
+            console.error(error.message);
+        };
+        return null;
+    };
+};
+console.log(safeJsonParse(`{"name": "My Name"}`));
+
+// throw new Error - Это метод исключения ошибки для try/catch. 
+// return { ok: false, error: ... } - возвращает не ошибку, а объект с флагом неудачи и ошибкой
+
+logSeparator("Immutability and mutability");
+
+const state = { count: 0, tags: ["a"] };
+
+function increment(state: any) {
+    const newState = { ...state, tags: ["b"] };
+    return newState;
+};
+console.log(increment(state));
+
+function addTag(state: any, tag: any) {
+    const newState = { ...state, tags: tag};
+    return newState;
+};
+console.log(addTag(state, ["ac"]));
+
+logSeparator();
+
+function updateAt<T>(arr: readonly T[], index: number, value: T): T[] {
+    const newArray: T[] = [ ...arr, value ];
+    console.log(`newArray: ${newArray}`);
+
+    newArray[index] = value;
+
+    return newArray;
+};
+console.log(updateAt([1, 2, 3, 4], 0, 5));
+
+logSeparator();
+
+// const arr = [1,2]; arr.push(3); - допустимо, потому что это просто объявление массива с последующим добавлением нового элемента, а чтобы запретить мутацию, 
+// нужно объявить тип массива readonly type[] или эквивалентно ReadonlyArray<Type>.
+
+type Cart = {
+    items: {
+        id: number;
+        qty: number;
+    }[]
+};
+const cart: Cart = {
+    items: [
+        { id: 1, qty: 20 },
+        { id: 2, qty: 10 },
+        { id: 2, qty: 10 },
+    ]
+};
+
+function addItem(cart: Cart, itemId: number, quantity: number): Cart {
+    return {
+        ...cart,
+        items: [...cart.items, { id: itemId, qty: quantity }],
+    };
+};
+console.log(addItem(cart, 12, 100));
+
+function removeItem(cart: Cart, itemId: number): Cart {
+    return{
+        ...cart,
+        items: cart.items.filter(item => item.id !== itemId),
+    };
+};
+console.log(removeItem(cart, 2));
+
+function updateQty(cart: Cart, itemId: number, quantity: number): Cart {
+    return {
+        ...cart,
+        items: cart.items.map(item => 
+            item.id === itemId ? { ...item, qty: quantity }: item
+        ),
+    };
+};
+console.log(updateQty(cart, 1, 1000));
