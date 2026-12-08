@@ -17,7 +17,7 @@ const allVars = {
 };
 const obj = {};
 const array: any[] = [];
-function testFunction() {};
+function testFunction() { };
 const date: Date = new Date();
 const regexp: RegExp = /[a-z]/;
 
@@ -144,8 +144,122 @@ newTimer.arrowFunc();
 
 // Разница в том что ArrowFunction подхватывает this из места объявления. А в function он его берет от того кто вызывает функцию.
 
-type A = {};
-type B = {};
-type C = {};
+const compose = <A, B, C>(f: (b: B) => C, g: (a: A) => B): ((a: A) => C) => (a: A): C => f(g(a));
 
-((b: B) => b as C, ) => ;
+logSeparator("this");
+
+const counter = {
+    message: "Lol",
+    inc() {
+        console.log(this.message);
+        return this.message;
+    },
+    // incArrow: () => {
+    //     console.log(this.message);
+    //     return this.message;
+    // },
+};
+//setTimeout(counter.inc(), 1);
+//setTimeout(counter.incArrow(), 1);
+
+// Метод берет this откуда его вызвали, то есть из counter.
+// Стрелочная функция берет this из своего окружения
+
+logSeparator();
+
+function myBind(fn: any, ctx: any, ...oldArgs: []) {
+    return function (...args: []) {
+        return fn.apply(ctx, [...oldArgs, ...args]);
+    };
+};
+
+const user = {
+    name: "User",
+
+    greeting(greet: string, mark: string) {
+        console.log(`${greet}, ${this.name}${mark}`);
+    }
+};
+
+console.log(myBind(user.greeting("Привет", "!"), user));
+
+
+const newObj = {
+    name: "X",
+    greet() {
+        return this.name;
+    }
+};
+const g = newObj.greet;
+// console.log(g()); // вывод undefined, так как в константе указанна только ссылка на метод. Если бы дописали бы (), то вывод - Х.
+// () - оператор вызова.
+
+logSeparator("Unstructurising, Spread, Rest");
+
+const newUser = { id: 1, profile: { name: "A", age: 20 }, tags: ["x", "y"] };
+
+const { id, profile, tags } = newUser;
+
+console.log(id, profile.age, tags, profile.name);
+
+logSeparator();
+
+function merge<T extends object>(a: T, b: Partial<T>): T {
+    return { ...a, ...b };
+};
+const unmerged = { name: "Ivan", age: 15 }
+console.log(merge(unmerged, { name: "Vanka" }));
+console.log(merge(unmerged, { age: 18 }));
+
+function head<T>(arr: readonly T[]): [T | undefined, T[]] {
+    const [first, ...args] = arr;
+    return [first, args]
+};
+console.log(head([1, 3, 4, 6, 8]));
+
+// Объясните, почему {...obj} — поверхностная копия. Что произойдёт с вложенным объектом? Потому что копирует только свойства первого уровня и ссылки на вложенные объекты.
+
+logSeparator("Array methods");
+
+function getArr(arr: number[]) {
+    const getQuads = arr.map((num) => num * num);
+    const getChet = arr.filter((num) => num % 2 == 0);
+    const getSum = arr.reduce((sum, num) => sum += num);
+    const getFirst = arr.find((num) => num > 3);
+
+    console.log(`
+        Quads: ${getQuads};
+        Chetnie nums: ${getChet};
+        Sum: ${getSum};
+        First > 3: ${getFirst};    
+    `);
+};
+getArr([-11, 22, 33, -412, 53]);
+
+logSeparator();
+
+function getActiveUsers(): Record<string, string[]> {
+    const users = [
+        { id: 1, name: "Alice", age: 30, active: true },
+        { id: 2, name: "Bob", age: 17, active: false },
+        { id: 3, name: "Carol", age: 25, active: true },
+    ];
+
+    const result = users.reduce<Record<string, string[]>>((acc, u) => {
+            if (!u.active) {
+                return acc;
+            };
+
+            const group = u.age >= 18 ? "adult" : "minor";
+            (acc[group] ??= []).push(u.name);
+
+            return acc;
+        }, {});
+
+    return result;
+};
+
+console.log(getActiveUsers());
+
+logSeparator();
+
