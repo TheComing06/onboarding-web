@@ -263,3 +263,123 @@ console.log(getActiveUsers());
 
 logSeparator();
 
+function ownFlatMap(arr: string[], callback: (item: string, index: number, arr: string[]) => string[]): string[] {
+    return arr.reduce<string[]>((acc, item, index, arr) => {
+        const mapped: string[] = callback(item, index, arr);
+
+        if (Array.isArray(mapped)) {
+            acc.push(...mapped);
+        }
+        else {
+            acc.push(mapped);
+        };
+
+        return acc;
+    }, []);
+    //return arr.join(" ").split(" ");
+};
+console.log(ownFlatMap(["Мое имя", "Тимур а фамилия"], (str) => str.split(" ")));
+console.log(["Мое имя", "Тейп а фамилия"].flatMap((phrase) => phrase.split(" ")));
+
+function ownGroupBy<T, K extends string | number>(arr: T[], keySelector: keyof T | ((item: T, index: number, arr: T[]) => K)): Record<K, T[]> {
+    return arr.reduce<Record<K, T[]>>((acc, item, index, arr) => {
+        const key: K = typeof keySelector === "function"
+            ? keySelector(item, index, arr) 
+            : (item[keySelector] as unknown as K);
+
+        acc[key] ??= [];
+        acc[key].push(item);
+        return acc;
+    }, {} as Record<K, T[]>);
+};
+
+interface Test {
+    id: number;
+    name: string;
+};
+
+const megaArray: Test[] = [
+    { id: 1, name: "Timur" },
+    { id: 1, name: "Artem" },
+    { id: 2, name: "Bogdan" },
+];
+
+console.log(ownGroupBy(megaArray, "id"));
+console.log(ownGroupBy(megaArray, item => item.id > 1 ? "adult" : "minor"));
+
+// [1, 2, 3].map(parseInt) возвращает [1, NaN, NaN], потому что Array.prototype.map передаёт в колбэк три аргумента (element, index, array), 
+// а parseInt(string, radix) воспринимает второй аргумент (index) как основание системы счисления (radix).
+
+logSeparator("Prototypes and classes - base");
+
+class Animal {
+    name: string;
+    constructor(name: string) {
+        this.name = name;
+    };
+    speak(msg: string) {
+        console.log(msg);
+    };
+};
+
+class Dog extends Animal {
+    override speak() {
+        super.speak("dogging");
+    }
+};
+
+const newAnimal = new Animal("animal");
+const newDog = new Dog("dogging");
+newAnimal.speak("lol");
+newDog.speak();
+
+logSeparator();
+
+interface intAnimal {
+    speak(): void;
+}
+
+const firstAnimal: intAnimal = {
+    speak() {
+        console.log("SPEAKING");
+    },
+};
+
+const secondAnimal: intAnimal & { walk(): void } = Object.assign(
+    Object.create(firstAnimal),
+    {
+        walk() {
+            console.log("WALKING");
+        },
+    },
+);
+
+secondAnimal.speak();
+secondAnimal.walk();
+
+logSeparator();
+
+class A { m() { return "A"; } }
+class B extends A {}
+console.log(new B().m()); // A
+console.log(Object.getPrototypeOf(B.prototype) === A.prototype); // true
+
+logSeparator("type & interface");
+
+logSeparator("Union & Intersection Types");
+
+// union - ili |
+// intersection - and &
+
+logSeparator("Generics");
+
+// Параметризация типов <T>. Позволяет писать функции/классы работающие с разными типами.
+
+logSeparator("any, unknown, never");
+
+// any - Любой тип(нет проверки типов)
+// unknown - любой тип, но использовать можно только после сужения типов
+// never - тип значений, которых не бывает.
+
+logSeparator("Type interface");
+
