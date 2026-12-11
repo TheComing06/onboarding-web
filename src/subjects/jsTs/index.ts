@@ -383,3 +383,83 @@ logSeparator("any, unknown, never");
 
 logSeparator("Type interface");
 
+function makeArray<T>(...items: T[]): T[] {
+    return items;
+};
+const numArray = makeArray([1, 2, 3]);
+const multiArray = makeArray([1, "a"]);
+console.log(typeof numArray);
+console.log(typeof multiArray);
+
+logSeparator();
+
+const fn = (x: number) => x + 1;
+// Так как параметр x-number и в return прописано number + 1 - соответственно коомпилятор сразу выведет число.
+
+logSeparator("function and object typization");
+
+type Callback = (err: Error | null, result?: string) => void;
+function run(cb: Callback) {
+    cb(null, "ok");
+};
+console.log(run((str) => str));
+
+logSeparator();
+
+type User = {
+    id: number;
+    name: string;
+    email: string;
+    createdAt: Date;
+};
+
+type UserPatch = Partial<User>;
+type UserPreview = Pick<User, "id" | "name">;
+type UserWithoutDates = Omit<User, "createdAt">;
+type UserMap = Record<User["id"], User>;
+
+logSeparator();
+
+function len(s: string): number;
+function len(arr: unknown[]): number;
+function len(x: string | unknown[]): number { return x.length };
+
+// Перегрузки (overloads) позволяют точно связать тип входных аргументов с конкретным типом возвращаемого значения, тогда как обычные union-типы такой связи не сохраняют.
+
+type Events = {
+    login: { userId: number };
+    logout: { userId: number };
+};
+class Emitter<E extends Record<string, unknown>> {
+    private listeners: {
+        [K in keyof E]?: ((payload: E[K]) => void)[];
+    } = {};
+
+    on<K extends keyof E>(event: K, handler: (payload: E[K]) => void): void {
+        if (!this.listeners[event]) {
+            this.listeners[event] = [];
+        }
+        this.listeners[event]!.push(handler);
+    };
+
+    emit<K extends keyof E>(event: K, payload: E[K]): void {
+        const callbacks = this.listeners[event];
+        if (callbacks) {
+            callbacks.forEach((callback) => callback(payload));
+        };
+    };
+};
+
+const emitter = new Emitter();
+const events: Events = {
+    login: {
+        userId: 1
+    },
+    logout: {
+        userId: 1
+    }
+};
+emitter.on(events.login.userId.toString(), (payload) => {
+    console.log(payload);
+});
+emitter.emit(events.login.userId.toString(), { userId: 1 });
