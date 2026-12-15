@@ -150,15 +150,15 @@ npx tsc --watch
 
 ### Git
 
-- [ ] Git и GitHub/GitLab
-- [ ] Репозитории и коммиты
-- [ ] Ветки
-- [ ] `clone`, `pull`, `push`
-- [ ] `add`, `commit`, `status`
-- [ ] `merge` и `rebase`
-- [ ] Merge conflicts
-- [ ] `.gitignore`
-- [ ] Pull/Merge Requests
+- [x] Git и GitHub/GitLab
+- [x] Репозитории и коммиты
+- [x] Ветки
+- [x] `clone`, `pull`, `push`
+- [x] `add`, `commit`, `status`
+- [x] `merge` и `rebase`
+- [x] Merge conflicts
+- [x] `.gitignore`
+- [x] Pull/Merge Requests
 
 ### Тестирование и отладка
 
