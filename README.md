@@ -137,16 +137,16 @@ npx tsc --watch
 
 ### Базы данных и SQL
 
-- [ ] Что такое реляционная база данных
-- [ ] Таблицы, строки, столбцы
-- [ ] Primary Key и Foreign Key
-- [ ] `SELECT`, `INSERT`, `UPDATE`, `DELETE`
-- [ ] `WHERE`, `ORDER BY`, `GROUP BY`
-- [ ] `JOIN`
-- [ ] Агрегатные функции
-- [ ] Индексы — базовое понимание
-- [ ] Транзакции — базовое понимание
-- [ ] SQL vs NoSQL
+- [x] Что такое реляционная база данных
+- [x] Таблицы, строки, столбцы
+- [x] Primary Key и Foreign Key
+- [x] `SELECT`, `INSERT`, `UPDATE`, `DELETE`
+- [x] `WHERE`, `ORDER BY`, `GROUP BY`
+- [x] `JOIN`
+- [x] Агрегатные функции
+- [x] Индексы — базовое понимание
+- [x] Транзакции — базовое понимание
+- [x] SQL vs NoSQL
 
 ### Git
 
