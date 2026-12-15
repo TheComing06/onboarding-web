@@ -95,32 +95,32 @@ npx tsc --watch
 
 ### Основы Backend и HTTP
 
-- [ ] Клиент-серверная архитектура
-- [ ] HTTP и HTTPS
-- [ ] Методы HTTP
-- [ ] HTTP Status Codes
-- [ ] Headers, Body, Query Parameters
-- [ ] JSON
-- [ ] REST API
-- [ ] `GET`, `POST`, `PUT`, `PATCH`, `DELETE`
-- [ ] Cookies и Sessions — основы
-- [ ] Authentication и Authorization — различия
-- [ ] CORS — базовое понимание
+- [x] Клиент-серверная архитектура
+- [x] HTTP и HTTPS
+- [x] Методы HTTP
+- [x] HTTP Status Codes
+- [x] Headers, Body, Query Parameters
+- [x] JSON
+- [x] REST API
+- [x] `GET`, `POST`, `PUT`, `PATCH`, `DELETE`
+- [x] Cookies и Sessions — основы
+- [x] Authentication и Authorization — различия
+- [x] CORS — базовое понимание
 
 ### Linux и Bash
 
-- [ ] Файловая система Linux
-- [ ] Основные директории (`/home`, `/etc`, `/var`, `/tmp`)
-- [ ] Навигация: `cd`, `pwd`, `ls`
-- [ ] Работа с файлами: `cp`, `mv`, `rm`, `cat`, `touch`
-- [ ] Поиск: `find`, `grep`
-- [ ] Pipes и Redirects
-- [ ] Права доступа: `chmod`, `chown`
-- [ ] Пользователи и группы
-- [ ] Процессы: `ps`, `top`, `kill`
-- [ ] Переменные окружения
-- [ ] Основы Bash-скриптов
-- [ ] SSH — базовое понимание
+- [x] Файловая система Linux
+- [x] Основные директории (`/home`, `/etc`, `/var`, `/tmp`)
+- [x] Навигация: `cd`, `pwd`, `ls`
+- [x] Работа с файлами: `cp`, `mv`, `rm`, `cat`, `touch`
+- [x] Поиск: `find`, `grep`
+- [x] Pipes и Redirects
+- [x] Права доступа: `chmod`, `chown`
+- [x] Пользователи и группы
+- [x] Процессы: `ps`, `top`, `kill`
+- [x] Переменные окружения
+- [x] Основы Bash-скриптов
+- [x] SSH — базовое понимание
 
 ### Docker
 
