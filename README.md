@@ -124,16 +124,16 @@ npx tsc --watch
 
 ### Docker
 
-- [ ] Что такое Docker и контейнеризация
-- [ ] Образы и контейнеры
-- [ ] `Dockerfile`
-- [ ] Основные инструкции `Dockerfile`
-- [ ] Docker CLI
-- [ ] Docker Compose
-- [ ] Volumes
-- [ ] Networks
-- [ ] Environment Variables
-- [ ] Просмотр логов и диагностика контейнеров
+- [x] Что такое Docker и контейнеризация
+- [x] Образы и контейнеры
+- [x] `Dockerfile`
+- [x] Основные инструкции `Dockerfile`
+- [x] Docker CLI
+- [x] Docker Compose
+- [x] Volumes
+- [x] Networks
+- [x] Environment Variables
+- [x] Просмотр логов и диагностика контейнеров
 
 ### Базы данных и SQL
 
