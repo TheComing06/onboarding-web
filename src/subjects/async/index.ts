@@ -22,19 +22,19 @@ function splitFiles(files: string): string[] {
     return files.trim().split(",");
 };
 
-interface FileStats {
+export interface FileStats {
     path: string;
     lines: number;
     words: number;
     chars: number;
 };
 
-interface FileError {
+export interface FileError {
     path: string;
     message: string;
 };
 
-class FileAnalyzer {
+export class FileAnalyzer {
     async analyzeFile(filePath: string): Promise<FileStats> {
         const content = await readFile(filePath, "utf-8");
 
@@ -76,4 +76,7 @@ class FileAnalyzer {
 };
 
 const fileAnalyzer = new FileAnalyzer();
-fileAnalyzer.main();
+
+if (process.env.NODE_ENV !== "test") {
+    fileAnalyzer.main();
+};

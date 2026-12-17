@@ -1,7 +1,7 @@
 import path from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
-import express, { type Request, type Response} from "express";
+import express, { type Request, type Response } from "express";
 import authRouter from "./auth";
 import noteRouter from "./notes";
 import http, { IncomingMessage, ServerResponse } from "node:http";
@@ -43,25 +43,31 @@ declare module "express-session" {
     }
 };
 
-const app = express();
-app.use(express.json());
-app.use(session({
-    secret: crypto.randomUUID(),
-    resave: false,
-    saveUninitialized: false,
-    cookie: { httpOnly: true, secure: false },
-}));
-app.use(cors({
-    origin: process.env.CORS_ORIGIN,
-    credentials: true,
-}));
+export function createApp() {
+    const app = express();
+    app.use(express.json());
+    app.use(session({
+        secret: crypto.randomUUID(),
+        resave: false,
+        saveUninitialized: false,
+        cookie: { httpOnly: true, secure: false },
+    }));
+    app.use(cors({
+        origin: process.env.CORS_ORIGIN,
+        credentials: true,
+    }));
 
-app.get("/", (req: Request, res: Response) => {
-    res.send("Hello from Express + TypeScript");
-});
+    app.get("/", (req: Request, res: Response) => {
+        res.send("Hello from Express + TypeScript");
+    });
 
-app.use(authRouter);
-app.use(noteRouter);
+    app.use(authRouter);
+    app.use(noteRouter);
+
+    return app;
+};
+
+const app = createApp();
 
 app.listen(port, () => {
     console.log(`Express server running at http://localhost:${port}`);

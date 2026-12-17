@@ -1,6 +1,7 @@
 import { Router, type Request, type Response } from "express";
 import { logger } from "./server";
 import { notes, type Note, type PatchNoteBody } from "./types";
+import { store } from "./store";
 
 function checkNoteId(id: unknown): boolean {
     const n = Number(id);
@@ -11,6 +12,7 @@ const router = Router();
 
 router.get("/notes", (req: Request, res: Response) => {
     try {
+        if(req.session.userId == null) throw new Error("UserId is null!");
         res.status(200).json({ message: notes });
     } 
     catch(error) {
@@ -35,7 +37,7 @@ router.post("/notes", (req: Request, res: Response) => {
             content: content,
             createdAt: new Date(),
         };
-        notes.push(newNote);
+        store.save(newNote);
 
         res.status(200).json({ message: "Note successfully created!" });
     } 
@@ -58,6 +60,8 @@ router.get("/notes/:id", (req: Request, res: Response) => {
         };
 
         const note = notes.find((n) => n.id === id);
+
+        if (note?.userId !== req.session.userId) throw new Error("This note isn't assign to your user");
 
         res.status(200).json({ message: note });
     } 

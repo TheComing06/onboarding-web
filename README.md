@@ -162,14 +162,14 @@ npx tsc --watch
 
 ### Тестирование и отладка
 
-- [ ] Unit и Integration Testing
-- [ ] Зачем нужны тесты
-- [ ] Написание простых тестов
-- [ ] Assertions
-- [ ] Mocking — базовое понимание
-- [ ] Чтение ошибок и Stack Trace
-- [ ] Debugger и Breakpoints
-- [ ] Логирование
+- [x] Unit и Integration Testing
+- [x] Зачем нужны тесты
+- [x] Написание простых тестов
+- [x] Assertions
+- [x] Mocking — базовое понимание
+- [x] Чтение ошибок и Stack Trace
+- [x] Debugger и Breakpoints
+- [x] Логирование
 
 ### Основы разработки и инструменты
 
